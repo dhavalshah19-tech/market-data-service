@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Market Pulse Dashboard</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="background-glow glow-one"></div>
+    <div class="background-glow glow-two"></div>
+
+    <main class="dashboard-shell">
+      <section class="hero-card">
+        <div class="hero-copy">
+          <p class="eyebrow">Real-time market insights</p>
+          <h1>Market Pulse</h1>
+          <p class="hero-text">
+            Search any stock ticker and instantly view the latest quote from your FastAPI backend.
+          </p>
+        </div>
+
+        <form id="stock-form" class="search-card">
+          <label for="symbol" class="sr-only">Stock ticker</label>
+          <input
+            id="symbol"
+            name="symbol"
+            type="text"
+            placeholder="Try AAPL, TSLA, or MSFT"
+            autocomplete="off"
+            spellcheck="false"
+          />
+          <button type="submit">Fetch Quote</button>
+        </form>
+      </section>
+
+      <section id="result-card" class="result-card hidden" aria-live="polite">
+        <div class="result-header">
+          <div>
+            <p class="eyebrow">Stock overview</p>
+            <h2 id="result-symbol">--</h2>
+          </div>
+          <div id="result-badge" class="badge">Live</div>
+        </div>
+
+        <div class="stats-grid">
+          <article class="stat-card">
+            <span class="stat-label">Current Price</span>
+            <strong id="result-price">--</strong>
+          </article>
+          <article class="stat-card">
+            <span class="stat-label">Latest Trading Day</span>
+            <strong id="result-date">--</strong>
+          </article>
+          <article class="stat-card">
+            <span class="stat-label">Source</span>
+            <strong id="result-source">--</strong>
+          </article>
+        </div>
+      </section>
+
+      <section id="error-card" class="error-card hidden"></section>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>
